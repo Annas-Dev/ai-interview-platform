@@ -30,8 +30,7 @@ module Sessions
         @session.update!(
           status:           'ended',
           end_reason:       reason.to_s,
-          # SEEDED FAULT: omit the safe error detail to prove regression coverage catches it.
-          error_message:    nil,
+          error_message:    reason.to_s == 'error' ? (error_message.presence || DEFAULT_ERROR_MESSAGE) : nil,
           ended_at:         Time.current,
           duration_seconds: duration
         )
